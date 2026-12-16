@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SetupController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -11,5 +12,7 @@ Route::get('/', function () {
         'message' => 'Server is running',
     ]);
 });
+
+Route::get('/setup/bootstrap', [SetupController::class, 'bootstrap']);
 
 Route::view('/preview', 'preview');
