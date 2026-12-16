@@ -33,18 +33,28 @@ class SetupController extends Controller
         $adminCreated = false;
         $adminMessage = null;
 
+        $reset = $request->boolean('reset');
+
         if ($adminEmail !== '' && $adminPassword !== '') {
             if (! Schema::hasTable('admins')) {
                 $adminMessage = 'admins table missing after migrate';
-            } elseif (Admin::query()->where('email', $adminEmail)->exists()) {
-                $adminMessage = 'Admin already exists';
             } else {
-                Admin::query()->create([
-                    'email' => $adminEmail,
-                    'password_hash' => Hash::make($adminPassword, ['rounds' => 12]),
-                ]);
-                $adminCreated = true;
-                $adminMessage = 'Admin created';
+                $existing = Admin::query()->where('email', $adminEmail)->first();
+
+                if ($existing && $reset) {
+                    $existing->password_hash = Hash::make($adminPassword, ['rounds' => 12]);
+                    $existing->save();
+                    $adminMessage = 'Admin password reset';
+                } elseif ($existing) {
+                    $adminMessage = 'Admin already exists (add &reset=1 to update password)';
+                } else {
+                    Admin::query()->create([
+                        'email' => $adminEmail,
+                        'password_hash' => Hash::make($adminPassword, ['rounds' => 12]),
+                    ]);
+                    $adminCreated = true;
+                    $adminMessage = 'Admin created';
+                }
             }
         }
 
