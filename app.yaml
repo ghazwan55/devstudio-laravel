@@ -1,0 +1,25 @@
+kind: wasmer.io/App.v0
+name: devstudio-laravel
+package: .
+# Set owner to your Wasmer username before first CLI deploy (or use dashboard import).
+# owner: YOUR_WASMER_USERNAME
+
+capabilities:
+  database:
+    engine: mysql
+
+locality:
+  regions:
+    - fr-roub1
+
+env:
+  APP_NAME: DevStudio
+  APP_ENV: production
+  APP_DEBUG: "false"
+  DB_CONNECTION: mysql
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: error
+  SESSION_DRIVER: file
+  CACHE_STORE: file
+  QUEUE_CONNECTION: sync
+  MAIL_MAILER: log
