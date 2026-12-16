@@ -23,3 +23,13 @@ env:
   CACHE_STORE: file
   QUEUE_CONNECTION: sync
   MAIL_MAILER: log
+
+# Runs after each deploy (better than composer post-autoload-dump).
+jobs:
+  - name: migrate-database
+    trigger: post-deployment
+    timeout: 5m
+    retries: 2
+    action:
+      execute:
+        command: migrate
